@@ -65,7 +65,7 @@ function Card({ product, propsSetProducts, propsLoggedUser }) {
         )}
         <div className="flex flex-col">
           <Button
-            className={`bg-background text-foreground ${product.isFavorite && "bg-primary text-primary-foreground"}`}
+            className={`bg-background text-foreground ${product.isFavorite && loggedUser?.isLogin && "bg-primary text-primary-foreground"}`}
             size="icon-sm"
             onClick={toggleAddToFavorite}
           >
@@ -90,7 +90,7 @@ function Card({ product, propsSetProducts, propsLoggedUser }) {
           }
           onClick={toggleAddToCart}
         >
-          {product.inCart === 0 ? t("Add To Cart") : t("Remove from Cart")}
+          {(product.inCart === 0 || !loggedUser?.isLogin) ? t("Add To Cart") : t("Remove from Cart")}
         </button>
       </div>
       <div className="flex flex-col gap-2 mt-4">

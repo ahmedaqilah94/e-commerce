@@ -2,10 +2,12 @@ import { Heart } from "lucide-react";
 import { Button } from "../ui/button";
 import { updateProduct } from "@/data";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 
 function BuyDetails({ product, setProducts }) {
   const { t } = useTranslation();
+  const { loggedUser } = useOutletContext();
+
   const increamentHandler = () => {
     updateProduct(product.id, setProducts, {
       inCart: Number(product.inCart) + 1,
@@ -82,14 +84,20 @@ function BuyDetails({ product, setProducts }) {
               +
             </Button>
           </div>
-          <Button className="h-[44px]">
-            <Link className="h-[100%] flex items-center" to="/checkout">
-              {t("Buy Now")}
-            </Link>
+          <Button
+            className={` ${loggedUser?.isLogin ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted cursor-not-allowed disabled"} h-[44px]`}
+          >
+            {loggedUser?.isLogin ? (
+              <Link className="h-[100%] flex items-center" to="/checkout">
+                {t("Buy Now")}
+              </Link>
+            ) : (
+              t("Buy Now")
+            )}
           </Button>
           <Button
-            className={`bg-background text-foreground border p-0 size-[40px] border-[#00000080]/50 ${product.isFavorite && "bg-primary text-primary-foreground"}`}
-            onClick={toggleAddToFavorite}
+            className={`bg-background text-foreground border p-0 size-[40px] border-[#00000080]/50 ${product.isFavorite && loggedUser?.isLogin && "bg-primary text-primary-foreground"}`}
+            onClick={loggedUser?.isLogin && toggleAddToFavorite}
           >
             <Heart className="stroke-[1.5px]" />
           </Button>

@@ -18,8 +18,8 @@ function BottomHeader({ products, setSearchValue, loggedUser, setLoggedUser }) {
           <div className="flex items-center gap-1 sm:gap-4">
             <SearchInput setSearchValue={setSearchValue} />
             <div className="flex gap-2 sm:gap-4 items-center justify-end">
-              <WishListButton products={products} />
-              <CartButton products={products} />
+              <WishListButton products={products} loggedUser={loggedUser} />
+              <CartButton products={products} loggedUser={loggedUser} />
               {loggedUser && <AcountMenu setLoggedUser={setLoggedUser} />}
             </div>
           </div>
