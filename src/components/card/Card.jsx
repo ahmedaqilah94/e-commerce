@@ -86,7 +86,7 @@ function Card({ product, propsSetProducts, propsLoggedUser }) {
         />
         <button
           className={
-            "bg-accent text-accent-foreground absolute inset-0 mt-auto  h-[41px] w-[270px] rounded-b-[4px] cursor-pointer hidden group-hover:block group-focus:block"
+            "bg-accent text-accent-foreground absolute inset-0 mt-auto  h-[41px] w-[270px] rounded-b-[4px] cursor-pointer lg:hidden group-hover:block group-focus:block"
           }
           onClick={toggleAddToCart}
         >
